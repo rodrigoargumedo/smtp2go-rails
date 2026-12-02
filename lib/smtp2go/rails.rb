@@ -10,11 +10,14 @@ module Smtp2go
         sender: data[:from],
         recipients: data[:to],
         subject: data[:subject],
-        message: data[:body]
+        text: data[:body]
       }
       smtp2go_client = Smtp2go::Smtp2goClient.new
-      response = smtp2go_client.send(**payload)
-      return response.success? ? true : false
+      response = smtp2go_client.send_email(**payload)
+      response.success?
+    rescue Smtp2go::Smtp2goParameterException
+      # No body (text/html/template) given; nothing was sent.
+      false
     end
   end
 end
