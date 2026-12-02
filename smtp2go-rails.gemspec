@@ -32,4 +32,5 @@ Gem::Specification.new do |s|
   s.add_development_dependency 'csv'
   s.add_development_dependency 'mail'
   s.add_development_dependency 'debug'
+  s.add_development_dependency 'minitest', '< 6'
 end

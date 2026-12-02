@@ -5,6 +5,7 @@ on:
     branches: [ "master" ]
   pull_request:
     branches: [ "master" ]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,8 +15,12 @@ jobs:
 
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         ruby-version: ['3.2','3.3','3.4']
+        rails-version: ['7.2','8.1']
+    env:
+      RAILS_VERSION: ${{ matrix.rails-version }}
 
     steps:
     - uses: actions/checkout@v4
