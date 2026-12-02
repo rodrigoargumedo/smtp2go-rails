@@ -13,7 +13,7 @@ module Smtp2go
         message: data[:body]
       }
       smtp2go_client = Smtp2go::Smtp2goClient.new
-      response = smtp2go_client.send payload
+      response = smtp2go_client.send(**payload)
       return response.success? ? true : false
     end
   end

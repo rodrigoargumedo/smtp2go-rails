@@ -20,7 +20,7 @@ Gem::Specification.new do |s|
 
   s.files = Dir['{app,config,db,lib}/**/*', 'LICENSE.txt', 'Rakefile', 'README.md']
 
-  s.add_runtime_dependency 'rails', '~> 7.2'
+  s.add_runtime_dependency 'rails', '>= 7.2', '< 8.2'
   s.add_runtime_dependency 'smtp2go', '~> 0'
 
   s.add_development_dependency 'coveralls', '~> 0.8'
@@ -32,4 +32,5 @@ Gem::Specification.new do |s|
   s.add_development_dependency 'csv'
   s.add_development_dependency 'mail'
   s.add_development_dependency 'debug'
+  s.add_development_dependency 'minitest', '< 6'
 end
